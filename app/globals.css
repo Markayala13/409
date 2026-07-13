@@ -195,9 +195,22 @@
   .smart-cta { display: none; }
 }
 
+/* Reduced-motion: keep the page feeling alive with gentle opacity fades and
+   normal UI transitions — only remove large/looping/vestibular motion. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .precision-reveal, .hero-line, .nav-arrival { opacity: 1; clip-path: none; transform: none; }
-  .hero-media, .parallax-media { animation: none; transform: none; }
-  .scroll-progress, .architectural-canvas { display: none; }
+  html { scroll-behavior: auto; }
+  .architectural-canvas, .scroll-progress { display: none; }
+  .hero-media { animation: none !important; transform: none !important; }
+  .parallax-media { transform: none !important; }
+  .brand-mark, .premium-cta::after, .liquid-glass::before, .liquid-glass-strong::before { animation: none !important; }
+  .title-rule { animation: none; transform: scaleX(1); }
+  .counter-card::after { animation: none; transform: scaleX(1); }
+  .counter-value { animation: none; }
+  /* entrance reveals become pure fades (no slide / clip / rotate) but still animate */
+  .precision-reveal, .precision-reveal[data-direction='left'], .precision-reveal[data-direction='right'], .precision-reveal[data-direction='none'] { transform: none !important; clip-path: none !important; transition: opacity 650ms ease !important; transition-delay: var(--reveal-delay, 0ms) !important; }
+  .precision-reveal.is-visible { transform: none !important; clip-path: none !important; }
+  .hero-line { clip-path: none; transform: none; animation: hero-fade 700ms ease both; }
+  .word-mask { overflow: visible; }
+  .word-mask > span { transform: none !important; }
 }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
