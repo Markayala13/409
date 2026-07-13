@@ -149,7 +149,7 @@ export function MobileMenu() {
   useEffect(() => setMounted(true), [])
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [open])
   const links = [['Services','services'],['Our Work','gallery'],['Benefits','benefits'],['About','about'],['Reviews','reviews'],['FAQ','faq']]
-  const panel = <div className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}><button className="menu-close" onClick={() => setOpen(false)} aria-label="Close navigation menu">Close</button><nav aria-label="Mobile navigation">{links.map(([label,id],i)=><a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i+1}</span>{label}</a>)}</nav><a className="mobile-menu-call" href="tel:8182560746">Call 818.256.0746</a></div>
+  const panel = <div className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}><button className="menu-close" onClick={() => setOpen(false)} aria-label="Close navigation menu">Close</button><nav aria-label="Mobile navigation">{links.map(([label,id],i)=><a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i+1}</span>{label}</a>)}</nav><a className="mobile-menu-call" href="tel:7472446687">Call 747.244.6687</a></div>
   return <><button className="menu-trigger md:hidden" onClick={() => setOpen(true)} aria-label="Open navigation menu"><span/><span/></button>{mounted && createPortal(panel, document.body)}</>
 }
 
@@ -169,7 +169,7 @@ export function BeforeAfter() {
 export function SmartCTA() {
   const [show, setShow] = useState(false)
   useEffect(() => { const update=()=>setShow(scrollY>innerHeight*.75 && scrollY<document.documentElement.scrollHeight-innerHeight*1.4); update(); addEventListener('scroll',update,{passive:true}); return()=>removeEventListener('scroll',update) },[])
-  return <div className={`smart-cta ${show?'is-visible':''}`}><a href="tel:8182560746">Call for a free estimate</a><span>3-day installation</span></div>
+  return <div className={`smart-cta ${show?'is-visible':''}`}><a href="tel:7472446687">Call for a free estimate</a><span>3-day installation</span></div>
 }
 
 export function FAQList({ items }: { items: { q: string; a: string }[] }) {

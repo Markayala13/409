@@ -11,7 +11,7 @@ const description = 'Professional cabinet installation, assembly, and countertop
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
-  title: 'Kitchen Cabinets — Installation in 3 Days | Free Estimates | 818.256.0746',
+  title: 'Kitchen Cabinets — Installation in 3 Days | Free Estimates | 747.244.6687',
   description,
   generator: 'v0.app',
   openGraph: { title: 'Kitchen Cabinets — Installation in 3 Days', description, type: 'website', images: ['/images/kitchen-hero.png'] },

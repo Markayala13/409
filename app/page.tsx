@@ -5,7 +5,7 @@ export default function Page() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: 'Kitchen Cabinets',
-    telephone: '+18182560746',
+    telephone: '+17472446687',
     email: 'ysaias101079@gmail.com',
     areaServed: ['Los Angeles', 'San Fernando Valley'],
     description: 'Professional cabinet installation covering expert assembly, precise installation, countertop work, and free on-site estimates.',
