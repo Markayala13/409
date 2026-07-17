@@ -13,3 +13,6 @@ __v0_jsx-dev-runtime.ts
 node_modules
 .next/
 .DS_Store
+
+# Source/working assets (heavy raw originals — site uses optimized copies)
+public/images/New folder/

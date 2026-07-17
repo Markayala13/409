@@ -143,33 +143,33 @@ export function CountUp({ end, prefix = '', suffix = '' }: { end: number; prefix
   return <span ref={ref}>{prefix}{value}{suffix}</span>
 }
 
-export function MobileMenu({ links = [['Services','services'],['Our Work','gallery'],['Benefits','benefits'],['About','about'],['Reviews','reviews'],['FAQ','faq']], closeLabel = 'Close', callLabel = 'Call 747.244.6687' }: { links?: string[][]; closeLabel?: string; callLabel?: string }) {
+export function MobileMenu({ links = [['Services','services'],['Our Work','gallery'],['Benefits','benefits'],['About','about'],['Reviews','reviews'],['FAQ','faq']], closeLabel = 'Close', callLabel = 'Call (409) 433-0049' }: { links?: string[][]; closeLabel?: string; callLabel?: string }) {
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [open])
-  const panel = <div className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}><button className="menu-close" onClick={() => setOpen(false)} aria-label="Close navigation menu">{closeLabel}</button><nav aria-label="Mobile navigation">{links.map(([label,id],i)=><a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i+1}</span>{label}</a>)}</nav><a className="mobile-menu-call" href="tel:7472446687">{callLabel}</a></div>
+  const panel = <div className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}><button className="menu-close" onClick={() => setOpen(false)} aria-label="Close navigation menu">{closeLabel}</button><nav aria-label="Mobile navigation">{links.map(([label,id],i)=><a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i+1}</span>{label}</a>)}</nav><a className="mobile-menu-call" href="tel:4094330049">{callLabel}</a></div>
   return <><button className="menu-trigger md:hidden" onClick={() => setOpen(true)} aria-label="Open navigation menu"><span/><span/></button>{mounted && createPortal(panel, document.body)}</>
 }
 
 export function ProjectGallery({ projects, labels = {} }: { projects: string[][]; labels?: Record<string, string> }) {
   const [filter,setFilter]=useState('All'), [selected,setSelected]=useState<number|null>(null)
   const filtered=projects.filter(p=>filter==='All'||p[2]===filter)
-  const filters=['All','Completed','In Progress','Vanity']
+  const filters=['All','Interior','Exterior','Repairs']
   const lbl=(k:string)=>labels[k]??k
   useEffect(()=>{document.body.style.overflow=selected===null?'':'hidden';return()=>{document.body.style.overflow=''}},[selected])
   return <><div className="project-filters" role="group" aria-label="Filter projects">{filters.map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{lbl(f)}</button>)}</div><div className="project-grid">{filtered.map((p,i)=><button className="project-tile" key={p[0]} onClick={()=>setSelected(i)} aria-label={p[1]}><Image src={p[0]} alt={p[1]} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover"/><span className="project-index">{String(i+1).padStart(2,'0')} / {String(filtered.length).padStart(2,'0')}</span><span className="project-meta"><strong>{lbl(p[2])}</strong>{p[1]}</span></button>)}</div>{selected!==null&&<div className="project-lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer"><button onClick={()=>setSelected(null)} className="lightbox-close">{lbl('close')}</button><button onClick={()=>setSelected((selected-1+filtered.length)%filtered.length)} className="lightbox-prev" aria-label={lbl('prev')}>‹</button><Image src={filtered[selected][0]} alt={filtered[selected][1]} width={1200} height={896} sizes="100vw"/><button onClick={()=>setSelected((selected+1)%filtered.length)} className="lightbox-next" aria-label={lbl('next')}>›</button><p>{filtered[selected][1]}</p></div>}</>
 }
 
-export function BeforeAfter({ beforeLabel = 'Installation', afterLabel = 'Finished', aria = 'Compare installation and finished kitchen' }: { beforeLabel?: string; afterLabel?: string; aria?: string }) {
+export function BeforeAfter({ beforeLabel = 'Before', afterLabel = 'After', aria = 'Compare before and after remodeling work' }: { beforeLabel?: string; afterLabel?: string; aria?: string }) {
   const [position, setPosition] = useState(50)
-  return <div className="before-after"><Image src="/images/client-kitchen-03.png" alt="Completed gray kitchen after cabinet installation" fill sizes="(max-width: 767px) 100vw, 66vw" className="object-cover"/><div className="before-layer" style={{ clipPath: `inset(0 ${100-position}% 0 0)` }}><Image src="/images/client-kitchen-02.png" alt="Kitchen during cabinet installation" fill sizes="(max-width: 767px) 100vw, 66vw" className="object-cover"/></div><div className="compare-label before">{beforeLabel}</div><div className="compare-label after">{afterLabel}</div><input type="range" min="8" max="92" value={position} onChange={e=>setPosition(Number(e.target.value))} aria-label={aria}/><div className="compare-handle" style={{ left: `${position}%` }} aria-hidden="true"><span>↔</span></div></div>
+  return <div className="before-after"><Image src="/images/r-painting.jpg" alt="Interior wall with a fresh, finished paint coat" fill sizes="(max-width: 767px) 100vw, 66vw" className="object-cover"/><div className="before-layer" style={{ clipPath: `inset(0 ${100-position}% 0 0)` }}><Image src="/images/r-drywall.jpg" alt="Bare taped drywall before paint and finishing" fill sizes="(max-width: 767px) 100vw, 66vw" className="object-cover"/></div><div className="compare-label before">{beforeLabel}</div><div className="compare-label after">{afterLabel}</div><input type="range" min="8" max="92" value={position} onChange={e=>setPosition(Number(e.target.value))} aria-label={aria}/><div className="compare-handle" style={{ left: `${position}%` }} aria-hidden="true"><span>↔</span></div></div>
 }
 
 export function SmartCTA({ call = 'Call for a free estimate', sub = '3-day installation' }: { call?: string; sub?: string }) {
   const [show, setShow] = useState(false)
   useEffect(() => { const update=()=>setShow(scrollY>innerHeight*.75 && scrollY<document.documentElement.scrollHeight-innerHeight*1.4); update(); addEventListener('scroll',update,{passive:true}); return()=>removeEventListener('scroll',update) },[])
-  return <div className={`smart-cta ${show?'is-visible':''}`}><a href="tel:7472446687">{call}</a><span>{sub}</span></div>
+  return <div className={`smart-cta ${show?'is-visible':''}`}><a href="tel:4094330049">{call}</a><span>{sub}</span></div>
 }
 
 export function FAQList({ items }: { items: { q: string; a: string }[] }) {

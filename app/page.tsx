@@ -3,12 +3,12 @@ import { LandingPage } from '@/components/landing-page'
 export default function Page() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Kitchen Cabinets',
-    telephone: '+17472446687',
-    email: 'ysaias101079@gmail.com',
-    areaServed: ['Los Angeles', 'San Fernando Valley'],
-    description: 'Professional cabinet installation covering expert assembly, precise installation, countertop work, and free on-site estimates.',
+    '@type': 'GeneralContractor',
+    name: '409 Remodeling, LLC',
+    telephone: '+14094330049',
+    email: '409remodeling@gmail.com',
+    areaServed: ['Beaumont', 'Port Arthur', 'Nederland', 'Southeast Texas'],
+    description: 'Full-service home remodeling and repairs: carpentry, painting, tile, finishing, roofing, whole-house remodels, sheetrock, siding, framing, concrete, and cleaning. Bonded & insured. Free estimates.',
   }
 
   return (
